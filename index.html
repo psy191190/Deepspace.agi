@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>deepspace.agi - Unlimited Decentralized Storage on 0G</title>
+  <meta name="description" content="Store files forever on Zero Gravity Blockchain. No servers. No limits. No censorship." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+    .nebula-glow { text-shadow: 0 0 30px #7f00ff, 0 0 60px #e100ff; }
+    .gradient-text { background: linear-gradient(to right, #8a2be2, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col">
+
+  <!-- Animated Starfield Background -->
+  <canvas id="stars"></canvas>
+
+  <!-- Header -->
+  <header class="border-b border-purple-900/50 backdrop-blur-lg bg-black/70 fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-4xl font-black nebula-glow">deepspace<span class="text-cyan-400">.agi</span></h1>
+      <div class="flex gap-4">
+        <button id="connectWallet" class="bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 px-8 py-3 rounded-full font-bold shadow-2xl">
+          Connect Wallet
+        </button>
+        <p id="walletAddress" class="text-cyan-300"></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="flex-1 flex items-center justify-center pt-24">
+    <div class="text-center max-w-5xl px-6">
+      <h2 class="text-6xl md:text-8xl font-black mb-8 nebula-glow">
+        Unlimited Storage<br>in Deep Space
+      </h2>
+      <p class="text-2xl md:text-3xl opacity-90 mb-12">
+        Powered by <span class="gradient-text font-bold">Zero Gravity Blockchain</span><br>
+        Upload once. Exists forever. No servers. No censorship.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-8 justify-center">
+        <button class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 px-12 py-6 rounded-full text-2xl font-black shadow-2xl transform hover:scale-105 transition">
+          Start Uploading
+        </button>
+        <button class="border-2 border-cyan-500 hover:bg-cyan-500/20 px-12 py-6 rounded-full text-2xl font-bold transition">
+          Browse Public Files
+        </button>
+      </div>
+
+      <div class="mt-20 grid md:grid-cols-3 gap-10 text-left max-w-4xl mx-auto">
+        <div class="bg-white/5 backdrop-blur border border-purple-500/30 rounded-2xl p-8">
+          <h3 class="text-2xl font-bold text-cyan-400 mb-4">Permanent</h3>
+          <p>Your files live on 0G forever – even if we disappear.</p>
+        </div>
+        <div class="bg-white/5 backdrop-blur border border-purple-500/30 rounded-2xl p-8">
+          <h3 class="text-2xl font-bold text-purple-400 mb-4">Private by Default</h3>
+          <p>End-to-end encrypted. Only you hold the keys.</p>
+        </div>
+        <div class="bg-white/5 backdrop-blur border border-purple-500/30 rounded-2xl p-8">
+          <h3 class="text-2xl font-bold text-pink-400 mb-4">Free Tier: 10GB</h3>
+          <p>Upgrade with $0G tokens for unlimited.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer – exactly as you asked -->
+  <footer class="py-8 text-center border-t border-purple-900/50 backdrop-blur bg-black/70">
+    <p class="text-xl font-bold nebula-glow">
+      © Deepspace.agi 2025 – Until Forever
+    </p>
+    <p class="text-cyan-400 mt-2">
+      Powered By Zero Gravity Blockchain
+    </p>
+  </footer>
+
+  <!-- Starfield Script -->
+  <script>
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const stars = [];
+    for (let i = 0; i < 500; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speed: Math.random() * 0.5
+      });
+    }
+
+    function animate() {
+      ctx.fillStyle = 'rgba(0,0,0,0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ffffff';
+      stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+        star.x -= star.speed;
+        if (star.x < 0) star.x = canvas.width;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Wallet Connect
+    document.getElementById('connectWallet').addEventListener('click', async () => {
+      if (window.ethereum) {
+        const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+        document.getElementById('walletAddress').textContent = `Connected: \( {accounts[0].slice(0,6)}... \){accounts[0].slice(-4)}`;
+        document.getElementById('connectWallet').textContent = 'Connected';
+      } else {
+        alert('Install MetaMask or Trust Wallet!');
+      }
+    });
+  </script>
+</body>
+</html>
